@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "ems.fullname" . }}-frontend
+spec:
+  type: ClusterIP
+  selector:
+    app: {{ include "ems.name" . }}
+    component: frontend
+  ports:
+    - port: {{ .Values.frontend.service.port }}
+      targetPort: {{ .Values.frontend.service.port }}
